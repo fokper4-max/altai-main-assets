@@ -3,7 +3,7 @@
   function mount() {
     if (document.getElementById("ag-relocation-host")) return;
     const outerStyle = document.createElement("style");
-    outerStyle.textContent = "@media(max-width:640px){html,body,#allrecords{max-width:100%;overflow-x:hidden!important}.ag-header__row{width:100%!important}.ag-right{display:none!important}.ag-logo{min-width:0!important;width:auto!important;flex:1 1 auto!important}.ag-logo img{width:38px!important;height:38px!important;object-fit:contain!important}.ag-burger{display:block!important;flex:0 0 28px!important;margin-left:auto!important}.ag-mob{max-width:100vw!important}}";
+    outerStyle.textContent = ".b24-widget-button-popup{display:none!important}@media(max-width:640px){html,body,#allrecords{max-width:100%;overflow-x:hidden!important}.ag-header__row{width:100%!important}.ag-right{display:none!important}.ag-logo{min-width:0!important;width:auto!important;flex:1 1 auto!important}.ag-logo img{width:38px!important;height:38px!important;object-fit:contain!important}.ag-burger{display:block!important;flex:0 0 28px!important;margin-left:auto!important}.ag-mob{max-width:100vw!important}.b24-widget-button-wrapper{display:none!important}}";
     document.head.appendChild(outerStyle);
     const headerLogo = document.querySelector(".ag-logo img");
     if (headerLogo && /(?:^|\/)logo\.jpg(?:$|\?)/.test(headerLogo.getAttribute("src") || "")) {
