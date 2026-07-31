@@ -9,10 +9,13 @@
       }
     });
     const root = document.getElementById("allrecords") || document.body;
+    document.documentElement.style.overflowAnchor = "none";
+    document.body.style.overflowAnchor = "none";
+    root.style.overflowAnchor = "none";
     const footer = document.getElementById("t-footer");
     const host = document.createElement("div");
     host.id = "ag-relocation-host";
-    host.style.cssText = "width:100%;min-height:900px;background:#fff";
+    host.style.cssText = "width:100%;min-height:900px;background:#fff;overflow-anchor:none";
     const binary = atob(SRC);
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
@@ -20,7 +23,7 @@
     frame.id = "ag-relocation-frame";
     frame.title = "Переезд на Алтай";
     frame.setAttribute("scrolling", "no");
-    frame.style.cssText = "display:block;width:100%;height:900px;border:0;background:#fff";
+    frame.style.cssText = "display:block;width:100%;height:900px;border:0;background:#fff;overflow-anchor:none";
     frame.srcdoc = new TextDecoder("utf-8").decode(bytes);
     host.appendChild(frame);
     root.insertBefore(host, footer || null);
