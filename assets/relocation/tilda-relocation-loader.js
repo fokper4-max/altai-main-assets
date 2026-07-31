@@ -32,7 +32,9 @@
         host.style.minHeight = height + "px";
       }
       if (event.data.type === "ag-relocation-scroll") {
-        const top = frame.getBoundingClientRect().top + window.scrollY + (Number(event.data.top) || 0) - 20;
+        const target = frame.contentDocument && frame.contentDocument.getElementById("test");
+        const innerTop = target ? target.getBoundingClientRect().top : (Number(event.data.top) || 0);
+        const top = frame.getBoundingClientRect().top + window.scrollY + innerTop - 20;
         window.scrollTo({ top, behavior: "smooth" });
       }
     });
