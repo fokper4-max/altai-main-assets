@@ -43,6 +43,8 @@
     addEventListener("touchstart", releaseTopLock, { once: true, passive: true });
     addEventListener("keydown", releaseTopLock, { once: true });
     frame.addEventListener("load", () => {
+      frame.contentWindow.scrollTo(0, 0);
+      setTimeout(() => frame.contentWindow.scrollTo(0, 0), 80);
       keepInitialTop();
       setTimeout(keepInitialTop, 350);
       setTimeout(keepInitialTop, 1200);
