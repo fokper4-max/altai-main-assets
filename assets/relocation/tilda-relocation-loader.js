@@ -32,9 +32,16 @@
         host.style.minHeight = height + "px";
       }
       if (event.data.type === "ag-relocation-scroll") {
-        frame.contentWindow.scrollTo(0, 0);
-        const top = frame.getBoundingClientRect().top + window.scrollY + (Number(event.data.top) || 0) - 20;
-        window.scrollTo({ top, behavior: "smooth" });
+        const alignQuiz = () => {
+          frame.contentWindow.scrollTo(0, 0);
+          const target = frame.contentDocument && frame.contentDocument.getElementById("test");
+          const innerTop = target ? target.getBoundingClientRect().top : (Number(event.data.top) || 0);
+          const top = frame.getBoundingClientRect().top + window.scrollY + innerTop - 20;
+          window.scrollTo({ top, behavior: "smooth" });
+        };
+        alignQuiz();
+        setTimeout(alignQuiz, 600);
+        setTimeout(alignQuiz, 1400);
       }
     });
   }
